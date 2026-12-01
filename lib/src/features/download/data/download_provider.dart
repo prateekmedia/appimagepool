@@ -85,42 +85,50 @@ class DownloadingStatusNotifier extends ChangeNotifier {
       ),
     );
     refresh();
-    await Dio()
-        .download(
-          url,
-          location + name,
-          onReceiveProgress: (recieved, total) {
-            final item =
-                downloadList[downloadList.indexWhere(
-                  (element) =>
-                      (element.name == name) &&
-                      (element.downloadLocation == location),
-                )];
-            item.actualBytes = recieved;
-            item.totalBytes = total;
-            refresh();
-          },
-          cancelToken: cancelToken,
-        )
-        .whenComplete(() async {
-          decrement();
-          if (!cancelToken.isCancelled) {
-            if (Platform.isLinux) {
-              final client = NotificationsClient();
-              await client.notify(
-                l10n.downloadCompleted,
-                body: '$name ${l10n.hasBeenDownloadedSuccessfully}',
-                appName: 'AppImage Pool',
-                appIcon: 'success',
+    try {
+      await ref
+          .read(dioProvider)
+          .download(
+            url,
+            location + name,
+            onReceiveProgress: (recieved, total) {
+              final idx = downloadList.indexWhere(
+                (element) =>
+                    (element.name == name) &&
+                    (element.downloadLocation == location),
               );
-              await client.close();
-            }
-
-            ProgramUtils.makeProgramExecutable(
-              location: location,
-              program: name,
+              if (idx != -1) {
+                downloadList[idx].actualBytes = recieved;
+                downloadList[idx].totalBytes = total;
+                refresh();
+              }
+            },
+            cancelToken: cancelToken,
+          );
+    } on DioException catch (e) {
+      if (e.type != DioExceptionType.cancel) {
+        debugPrint('$e');
+      }
+    } finally {
+      decrement();
+      if (!cancelToken.isCancelled) {
+        if (Platform.isLinux) {
+          try {
+            final client = NotificationsClient();
+            await client.notify(
+              l10n.downloadCompleted,
+              body: '$name ${l10n.hasBeenDownloadedSuccessfully}',
+              appName: 'AppImage Pool',
+              appIcon: 'success',
             );
+            await client.close();
+          } catch (e) {
+            debugPrint('$e');
           }
-        });
+        }
+
+        ProgramUtils.makeProgramExecutable(location: location, program: name);
+      }
+    }
   }
 }
