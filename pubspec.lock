@@ -4,10 +4,11 @@ packages:
   adwaita:
     dependency: "direct main"
     description:
-      path: "../adwaita"
-      relative: true
-    source: path
-    version: "1.2.0"
+      name: adwaita
+      sha256: "3aae02d3417dbc777468386bd0a02f80bdc2172fb377aeb703f04e599ea40083"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
   android_file_picker:
     dependency: transitive
     description:
@@ -431,10 +432,11 @@ packages:
   libadwaita:
     dependency: "direct main"
     description:
-      path: "../libadwaita"
-      relative: true
-    source: path
-    version: "2.0.2"
+      name: libadwaita
+      sha256: "6747193420b2b8a6382dc9ca83d9a4fb5f9c7f0418f4460829198cf6a4aba908"
+      url: "https://pub.dev"
+    source: hosted
+    version: "3.0.0"
   libadwaita_core:
     dependency: transitive
     description:
@@ -446,10 +448,11 @@ packages:
   libadwaita_window_manager:
     dependency: "direct main"
     description:
-      path: "../libadwaita_plugins/libadwaita_window_manager"
-      relative: true
-    source: path
-    version: "0.5.4+1"
+      name: libadwaita_window_manager
+      sha256: "1ed4531399fe1f3574f6b3518719446c23bf61ed93743d754b2defe1af88ca07"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.6.0"
   lints:
     dependency: transitive
     description:
@@ -903,14 +906,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
-  universal_io:
-    dependency: transitive
-    description:
-      name: universal_io
-      sha256: f63cbc48103236abf48e345e07a03ce5757ea86285ed313a6a032596ed9301e2
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.3.1"
   url_launcher:
     dependency: "direct main"
     description:
