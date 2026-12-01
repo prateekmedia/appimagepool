@@ -65,7 +65,8 @@ class PrefsDialog extends HookConsumerWidget {
                     child: Text(
                       AppLocalizations.of(context)!.browseFolder,
                       style: TextStyle(
-                          color: context.isDark ? Colors.white : Colors.black),
+                        color: context.isDark ? Colors.white : Colors.black,
+                      ),
                     ),
                   ),
                 ],
@@ -83,7 +84,8 @@ class PrefsDialog extends HookConsumerWidget {
                     child: Text(
                       AppLocalizations.of(context)!.browseFolder,
                       style: TextStyle(
-                          color: context.isDark ? Colors.white : Colors.black),
+                        color: context.isDark ? Colors.white : Colors.black,
+                      ),
                     ),
                   ),
                 ],
@@ -101,7 +103,8 @@ class PrefsDialog extends HookConsumerWidget {
                     child: Text(
                       AppLocalizations.of(context)!.browseFolder,
                       style: TextStyle(
-                          color: context.isDark ? Colors.white : Colors.black),
+                        color: context.isDark ? Colors.white : Colors.black,
+                      ),
                     ),
                   ),
                 ],

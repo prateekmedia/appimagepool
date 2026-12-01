@@ -25,22 +25,15 @@ class ProgramUtils {
       ['+x', program],
       workingDirectory: location,
       runInShell: true,
-    ))
-        .exitCode;
+    )).exitCode;
   }
 
-  Future<int> runProgram({
-    String? location,
-    required String program,
-  }) async {
+  Future<int> runProgram({String? location, required String program}) async {
     makeProgramExecutable(location: _location, program: program);
 
-    var result = (await Process.run(
-      'type',
-      ['flatpak-spawn'],
-      runInShell: true,
-    ))
-        .exitCode;
+    var result = (await Process.run('type', [
+      'flatpak-spawn',
+    ], runInShell: true)).exitCode;
 
     if (result == 0) {
       // Execute with flatpak if app is contanerized
@@ -48,70 +41,49 @@ class ProgramUtils {
       if (_portableAppImageNotifier.isPortableHome) {
         (await Process.run(
           'flatpak-spawn',
-          [
-            '--host',
-            './$program',
-            "--appimage-portable-home",
-          ],
+          ['--host', './$program', "--appimage-portable-home"],
           workingDirectory: location ?? _location,
           runInShell: true,
-        ))
-            .exitCode;
+        )).exitCode;
       }
       if (_portableAppImageNotifier.isPortableConfig) {
         (await Process.run(
           'flatpak-spawn',
-          [
-            '--host',
-            './$program',
-            "--appimage-portable-config",
-          ],
+          ['--host', './$program', "--appimage-portable-config"],
           workingDirectory: location ?? _location,
           runInShell: true,
-        ))
-            .exitCode;
+        )).exitCode;
       }
       return (await Process.run(
         'flatpak-spawn',
-        [
-          '--host',
-          './$program',
-        ],
+        ['--host', './$program'],
         workingDirectory: location ?? _location,
         runInShell: true,
-      ))
-          .exitCode;
+      )).exitCode;
     } else {
       // Else execute normally
       if (_portableAppImageNotifier.isPortableHome) {
         (await Process.run(
           './$program',
-          [
-            "--appimage-portable-home",
-          ],
+          ["--appimage-portable-home"],
           workingDirectory: location ?? _location,
           runInShell: true,
-        ))
-            .exitCode;
+        )).exitCode;
       }
       if (_portableAppImageNotifier.isPortableConfig) {
         (await Process.run(
           './$program',
-          [
-            "--appimage-portable-config",
-          ],
+          ["--appimage-portable-config"],
           workingDirectory: location ?? _location,
           runInShell: true,
-        ))
-            .exitCode;
+        )).exitCode;
       }
       return (await Process.run(
         './$program',
         [],
         workingDirectory: location ?? _location,
         runInShell: true,
-      ))
-          .exitCode;
+      )).exitCode;
     }
   }
 }

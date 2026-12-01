@@ -2,4 +2,5 @@ analyzer:
   exclude:
     - build/**
     - linux/**
+    - lib/translations/app_locals*.dart
 include: package:flutter_lints/flutter.yaml

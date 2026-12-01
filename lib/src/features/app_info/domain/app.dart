@@ -23,14 +23,18 @@ class App {
 
   static App fromItem(Map<String, dynamic> item) {
     final icons = item['icons'] as List?;
-    final firstIcon = icons != null && icons.isNotEmpty ? icons[0] as String : null;
+    final firstIcon = icons != null && icons.isNotEmpty
+        ? icons[0] as String
+        : null;
     return App(
-      name: (item['name'] as String?)?.replaceAll('_', ' ').replaceAll('-', ' '),
+      name: (item['name'] as String?)
+          ?.replaceAll('_', ' ')
+          .replaceAll('-', ' '),
       description: item['description'] as String?,
       iconUrl: firstIcon != null
           ? firstIcon.startsWith('http')
-              ? firstIcon
-              : prefixUrl + firstIcon
+                ? firstIcon
+                : prefixUrl + firstIcon
           : null,
       categories: item['categories'] as List?,
       screenshotsUrl: item['screenshots'] as List?,

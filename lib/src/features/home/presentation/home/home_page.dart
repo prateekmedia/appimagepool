@@ -88,9 +88,11 @@ class _HomePageState extends ConsumerState<HomePage> {
     try {
       allItems = (await Dio().get("https://appimage.github.io/feed.json"))
           .data['items'];
-      featured = json.decode((await Dio().get(
-              "https://gist.githubusercontent.com/prateekmedia/44c1ea7f7a627d284b9e50d47aa7200f/raw/gistfile1.txt"))
-          .data);
+      featured = json.decode(
+        (await Dio().get(
+          "https://gist.githubusercontent.com/prateekmedia/44c1ea7f7a627d284b9e50d47aa7200f/raw/gistfile1.txt",
+        )).data,
+      );
     } catch (e) {
       debugPrint("$e");
       setState(() => _isConnected = false);
@@ -124,15 +126,13 @@ class _HomePageState extends ConsumerState<HomePage> {
 
     List<DropdownMenuItem> items = [
       DropdownMenuItem(
-          value: 0,
-          child: Text(
-            AppLocalizations.of(context)!.grid,
-          )),
+        value: 0,
+        child: Text(AppLocalizations.of(context)!.grid),
+      ),
       DropdownMenuItem(
-          value: 1,
-          child: Text(
-            AppLocalizations.of(context)!.list,
-          )),
+        value: 1,
+        child: Text(AppLocalizations.of(context)!.list),
+      ),
     ];
 
     var currentlyDownloading = ref
@@ -149,9 +149,7 @@ class _HomePageState extends ConsumerState<HomePage> {
 
     return AdwScaffold(
       actions: AdwActions().windowManager,
-      headerBarStyle: const HeaderBarStyle(
-        titlebarSpace: 0,
-      ),
+      headerBarStyle: const HeaderBarStyle(titlebarSpace: 0),
       start: [
         AdwHeaderButton(
           icon: Icon(
@@ -185,7 +183,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                     filled: true,
                     prefixIcon: const Icon(Icons.search, size: 18),
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6)),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
                   ),
                 ),
               ),
@@ -282,9 +281,7 @@ class _HomePageState extends ConsumerState<HomePage> {
           : [],
       flapController: _flapController,
       flap: (drawer) => buildSidebar(context, ref, navrailIndex, drawer),
-      flapOptions: FlapOptions(
-        visible: currentViewIndex.value == 0,
-      ),
+      flapOptions: FlapOptions(visible: currentViewIndex.value == 0),
       body: KeyboardListener(
         focusNode: FocusNode(),
         onKeyEvent: (event) {
@@ -312,21 +309,25 @@ class _HomePageState extends ConsumerState<HomePage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Builder(builder: (context) {
-                        return AdwHeaderButton(
-                          isActive: _flapController.isOpen,
-                          icon: const Icon(LucideIcons.panelLeft, size: 17),
-                          onPressed: _flapController.toggle,
-                        );
-                      }),
+                      Builder(
+                        builder: (context) {
+                          return AdwHeaderButton(
+                            isActive: _flapController.isOpen,
+                            icon: const Icon(LucideIcons.panelLeft, size: 17),
+                            onPressed: _flapController.toggle,
+                          );
+                        },
+                      ),
                       Container(
                         height: 39,
                         padding: const EdgeInsets.symmetric(vertical: 2),
                         child: GtkToggleButton(
                           onPressed: (value) =>
                               ref.read(viewTypeProvider.notifier).update(),
-                          isSelected: List.generate(items.length,
-                              (idx) => idx == ref.watch(viewTypeProvider)),
+                          isSelected: List.generate(
+                            items.length,
+                            (idx) => idx == ref.watch(viewTypeProvider),
+                          ),
                           children: items,
                         ),
                       ),
@@ -369,8 +370,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                 ),
                 ViewSwitcherData(
                   title: AppLocalizations.of(context)!.downloads,
-                  badge:
-                      currentlyDownloading > 0 ? '$currentlyDownloading' : null,
+                  badge: currentlyDownloading > 0
+                      ? '$currentlyDownloading'
+                      : null,
                   icon: Icons.download,
                 ),
               ],
@@ -380,8 +382,11 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   AdwSidebar buildSidebar(
-      BuildContext context, WidgetRef ref, ValueNotifier<int> navrailIndex,
-      [bool isSidebar = false]) {
+    BuildContext context,
+    WidgetRef ref,
+    ValueNotifier<int> navrailIndex, [
+    bool isSidebar = false,
+  ]) {
     return AdwSidebar(
       currentIndex: navrailIndex.value,
       onSelected: (index) {

@@ -43,14 +43,14 @@ class RoundedDialog extends HookConsumerWidget {
                 start: start ?? [],
                 title: title,
                 end: end ?? [],
-                style: const HeaderBarStyle(
-                  isTransparent: true,
-                ),
+                style: const HeaderBarStyle(isTransparent: true),
               ),
               Flexible(
                 child: ListView(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 8,
+                  ),
                   children: children,
                 ),
               ),

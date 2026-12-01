@@ -19,8 +19,9 @@ class DownloadsView extends HookConsumerWidget {
     final listDownloads = ref
         .watch(downloadProvider)
         .downloadList
-        .where((element) =>
-            element.name.toLowerCase().contains(searchedTerm.value))
+        .where(
+          (element) => element.name.toLowerCase().contains(searchedTerm.value),
+        )
         .toList();
     return listDownloads.isNotEmpty
         ? AdwClamp.scrollable(
@@ -66,11 +67,10 @@ class DownloadsView extends HookConsumerWidget {
                         i.cancelToken.isCancelled
                             ? AppLocalizations.of(context)!.cancelled
                             : i.actualBytes == 0
-                                ? AppLocalizations.of(context)!.startingDownload
-                                : i.actualBytes == i.totalBytes
-                                    ? AppLocalizations.of(context)!
-                                        .downloadCompleted
-                                    : "${i.actualBytes.getFileSize()}/${i.totalBytes.getFileSize()}",
+                            ? AppLocalizations.of(context)!.startingDownload
+                            : i.actualBytes == i.totalBytes
+                            ? AppLocalizations.of(context)!.downloadCompleted
+                            : "${i.actualBytes.getFileSize()}/${i.totalBytes.getFileSize()}",
                       ),
                       trailing: IconButton(
                         onPressed: () {
@@ -84,20 +84,24 @@ class DownloadsView extends HookConsumerWidget {
                             ref.read(downloadProvider).refresh();
                           }
                         },
-                        icon: Icon(i.cancelToken.isCancelled
-                            ? LucideIcons.ban
-                            : (i.actualBytes != i.totalBytes ||
+                        icon: Icon(
+                          i.cancelToken.isCancelled
+                              ? LucideIcons.ban
+                              : (i.actualBytes != i.totalBytes ||
                                     i.actualBytes == 0)
-                                ? LucideIcons.x
-                                : LucideIcons.trash),
+                              ? LucideIcons.x
+                              : LucideIcons.trash,
+                        ),
                       ),
                       onTap:
                           (i.actualBytes == i.totalBytes && i.totalBytes != 0)
-                              ? () => ref.read(programUtilsProvider).runProgram(
-                                    location: ref.watch(downloadPathProvider),
-                                    program: i.name,
-                                  )
-                              : () {},
+                          ? () => ref
+                                .read(programUtilsProvider)
+                                .runProgram(
+                                  location: ref.watch(downloadPathProvider),
+                                  program: i.name,
+                                )
+                          : () {},
                     );
                   },
                   itemCount: listDownloads.length,

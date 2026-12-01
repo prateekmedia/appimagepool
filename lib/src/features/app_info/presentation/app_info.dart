@@ -29,12 +29,16 @@ class AppInfo extends HookConsumerWidget {
   Widget build(BuildContext context, ref) {
     final isLoadingDL = useState<bool>(false);
     String url = app.url != null
-        ? (app.url as List).firstWhere((e) => e['type'] == 'Download',
-            orElse: () => {'url': ''})['url']
+        ? (app.url as List).firstWhere(
+            (e) => e['type'] == 'Download',
+            orElse: () => {'url': ''},
+          )['url']
         : '';
     String proUrl = app.url != null
-        ? app.url!.firstWhere((e) => e['type'].toLowerCase() == 'github',
-            orElse: () => {'url': ''})['url']
+        ? app.url!.firstWhere(
+            (e) => e['type'].toLowerCase() == 'github',
+            orElse: () => {'url': ''},
+          )['url']
         : '';
 
     if (!proUrl.startsWith('http') && app.url != null) proUrl = github + proUrl;
@@ -42,18 +46,18 @@ class AppInfo extends HookConsumerWidget {
     double iconSize = context.width > 500
         ? 100
         : context.width > 400
-            ? 60
-            : 50;
+        ? 60
+        : 50;
     Widget appIcon([double? size]) => app.iconUrl != null
         ? (!app.iconUrl!.endsWith('.svg'))
-            ? CachedNetworkImage(
-                imageUrl: app.iconUrl!,
-                fit: BoxFit.cover,
-                width: size,
-                placeholder: (c, b) => const SizedBox(),
-                errorWidget: (c, w, i) => brokenImageWidget,
-              )
-            : SvgPicture.network(app.iconUrl!, width: size)
+              ? CachedNetworkImage(
+                  imageUrl: app.iconUrl!,
+                  fit: BoxFit.cover,
+                  width: size,
+                  placeholder: (c, b) => const SizedBox(),
+                  errorWidget: (c, w, i) => brokenImageWidget,
+                )
+              : SvgPicture.network(app.iconUrl!, width: size)
         : brokenImageWidget;
     final current = useState<int>(0);
 
@@ -66,17 +70,17 @@ class AppInfo extends HookConsumerWidget {
           onPressed: context.back,
         ),
       ],
-      end: const [
-        DownloadButton(),
-      ],
+      end: const [DownloadButton()],
       body: ListView(
         children: [
           Container(
             color: Theme.of(context).appBarTheme.backgroundColor,
             child: Center(
               child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 40, vertical: 10),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 40,
+                  vertical: 10,
+                ),
                 constraints: const BoxConstraints(maxWidth: 1200),
                 child: Column(
                   children: [
@@ -93,9 +97,10 @@ class AppInfo extends HookConsumerWidget {
                                 ? proUrl.launchIt
                                 : null,
                             child: SizedBox(
-                                width: iconSize,
-                                height: iconSize,
-                                child: appIcon()),
+                              width: iconSize,
+                              height: iconSize,
+                              child: appIcon(),
+                            ),
                           ),
                         ),
                         Expanded(
@@ -103,17 +108,18 @@ class AppInfo extends HookConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               SelectableText(
-                                  app.name ??
-                                      AppLocalizations.of(context)!
-                                          .notAvailable,
-                                  style: context.textTheme.headlineMedium),
+                                app.name ??
+                                    AppLocalizations.of(context)!.notAvailable,
+                                style: context.textTheme.headlineMedium,
+                              ),
                               SelectableText(
-                                  (app.categories != null &&
-                                          app.categories!.isNotEmpty
-                                      ? app.categories!.join(', ')
-                                      : AppLocalizations.of(context)!
+                                (app.categories != null &&
+                                        app.categories!.isNotEmpty
+                                    ? app.categories!.join(', ')
+                                    : AppLocalizations.of(context)!
                                           .notAvailable),
-                                  style: context.textTheme.bodyMedium),
+                                style: context.textTheme.bodyMedium,
+                              ),
                             ],
                           ),
                         ),
@@ -125,39 +131,41 @@ class AppInfo extends HookConsumerWidget {
                             onPressed: !url.contains('github.com', 0)
                                 ? () => url.launchIt()
                                 : !isLoadingDL.value
-                                    ? () async {
-                                        isLoadingDL.value = true;
-                                        List<String> v =
-                                            url.split('github.com');
-                                        var u =
-                                            'https://api.github.com/repos${v[1]}';
-                                        List response;
-                                        try {
-                                          response = (await Dio().get(u)).data;
-                                        } catch (e) {
-                                          isLoadingDL.value = false;
-                                          return;
-                                        }
-                                        if (response.isNotEmpty) {
-                                          if (!context.mounted) return;
-                                          await showDialog(
-                                            context: context,
-                                            builder: (BuildContext context) =>
-                                                DownloadDialog(
+                                ? () async {
+                                    isLoadingDL.value = true;
+                                    List<String> v = url.split('github.com');
+                                    var u =
+                                        'https://api.github.com/repos${v[1]}';
+                                    List response;
+                                    try {
+                                      response = (await Dio().get(u)).data;
+                                    } catch (e) {
+                                      isLoadingDL.value = false;
+                                      return;
+                                    }
+                                    if (response.isNotEmpty) {
+                                      if (!context.mounted) return;
+                                      await showDialog(
+                                        context: context,
+                                        builder: (BuildContext context) =>
+                                            DownloadDialog(
                                               response,
                                               appIcon(50),
                                               (checkmap) => downloadApp(
-                                                  context, checkmap, ref),
+                                                context,
+                                                checkmap,
+                                                ref,
+                                              ),
                                             ),
-                                          );
-                                        } else {
-                                          url.launchIt();
-                                        }
-                                        isLoadingDL.value = false;
-                                      }
-                                    : null,
+                                      );
+                                    } else {
+                                      url.launchIt();
+                                    }
+                                    isLoadingDL.value = false;
+                                  }
+                                : null,
                             child: Text(AppLocalizations.of(context)!.download),
-                          )
+                          ),
                       ],
                     ),
                     const SizedBox(height: 25),
@@ -170,32 +178,34 @@ class AppInfo extends HookConsumerWidget {
           Center(
             child: Container(
               constraints: const BoxConstraints(maxWidth: 1200),
-              child: Column(children: [
-                if (app.screenshotsUrl != null &&
-                    app.screenshotsUrl!.isNotEmpty)
-                  CarouselSlider.builder(
-                    carouselController: _controller,
-                    itemCount: app.screenshotsUrl!.length,
-                    itemBuilder: (context, index, i) {
-                      String screenUrl =
-                          app.screenshotsUrl![index].startsWith('http')
-                              ? app.screenshotsUrl![index]
-                              : prefixUrl + app.screenshotsUrl![index];
-                      return Container(
-                        height: 400,
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: app.screenshotsUrl != null
-                            ? screenUrl.endsWith('.svg')
-                                ? SvgPicture.network(screenUrl)
-                                : CachedNetworkImage(
-                                    imageUrl: screenUrl,
-                                    placeholder: (c, b) => const SizedBox(),
-                                    errorWidget: (c, w, i) => brokenImageWidget,
-                                  )
-                            : Container(),
-                      );
-                    },
-                    options: CarouselOptions(
+              child: Column(
+                children: [
+                  if (app.screenshotsUrl != null &&
+                      app.screenshotsUrl!.isNotEmpty)
+                    CarouselSlider.builder(
+                      carouselController: _controller,
+                      itemCount: app.screenshotsUrl!.length,
+                      itemBuilder: (context, index, i) {
+                        String screenUrl =
+                            app.screenshotsUrl![index].startsWith('http')
+                            ? app.screenshotsUrl![index]
+                            : prefixUrl + app.screenshotsUrl![index];
+                        return Container(
+                          height: 400,
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          child: app.screenshotsUrl != null
+                              ? screenUrl.endsWith('.svg')
+                                    ? SvgPicture.network(screenUrl)
+                                    : CachedNetworkImage(
+                                        imageUrl: screenUrl,
+                                        placeholder: (c, b) => const SizedBox(),
+                                        errorWidget: (c, w, i) =>
+                                            brokenImageWidget,
+                                      )
+                              : Container(),
+                        );
+                      },
+                      options: CarouselOptions(
                         height: 400,
                         viewportFraction: 0.8,
                         initialPage: 0,
@@ -203,70 +213,89 @@ class AppInfo extends HookConsumerWidget {
                         reverse: false,
                         autoPlay: app.screenshotsUrl!.length > 1,
                         autoPlayInterval: const Duration(seconds: 5),
-                        autoPlayAnimationDuration:
-                            const Duration(milliseconds: 800),
+                        autoPlayAnimationDuration: const Duration(
+                          milliseconds: 800,
+                        ),
                         autoPlayCurve: Curves.fastOutSlowIn,
                         enlargeCenterPage: true,
                         scrollDirection: Axis.horizontal,
                         onPageChanged: (idx, rsn) {
                           current.value = idx;
-                        }),
-                  ),
-                const SizedBox(height: 5),
-                if (app.screenshotsUrl != null &&
-                    app.screenshotsUrl!.isNotEmpty)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children:
-                        List.generate(app.screenshotsUrl!.length, (index) {
-                      return GestureDetector(
-                        onTap: () => _controller.animateToPage(index),
-                        child: Container(
-                          width: 10.0,
-                          height: 10.0,
-                          padding: const EdgeInsets.all(4),
-                          margin: const EdgeInsets.symmetric(
-                              vertical: 10.0, horizontal: 2.0),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: current.value == index
-                                ? (context.isDark ? Colors.white : Colors.black)
-                                    .withValues(alpha: 0.9)
-                                : (context.isDark ? Colors.white : Colors.black)
-                                    .withValues(alpha: 0.4),
+                        },
+                      ),
+                    ),
+                  const SizedBox(height: 5),
+                  if (app.screenshotsUrl != null &&
+                      app.screenshotsUrl!.isNotEmpty)
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.generate(app.screenshotsUrl!.length, (
+                        index,
+                      ) {
+                        return GestureDetector(
+                          onTap: () => _controller.animateToPage(index),
+                          child: Container(
+                            width: 10.0,
+                            height: 10.0,
+                            padding: const EdgeInsets.all(4),
+                            margin: const EdgeInsets.symmetric(
+                              vertical: 10.0,
+                              horizontal: 2.0,
+                            ),
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: current.value == index
+                                  ? (context.isDark
+                                            ? Colors.white
+                                            : Colors.black)
+                                        .withValues(alpha: 0.9)
+                                  : (context.isDark
+                                            ? Colors.white
+                                            : Colors.black)
+                                        .withValues(alpha: 0.4),
+                            ),
                           ),
-                        ),
-                      );
-                    }).toList(),
+                        );
+                      }).toList(),
+                    ),
+                  const SizedBox(height: 20),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 60,
+                      vertical: 10,
+                    ),
+                    child: SelectableText.rich(
+                      HTML.toTextSpan(
+                        context,
+                        (app.description != null &&
+                                app.description!.toString().trim().isNotEmpty)
+                            ? app.description!
+                            : AppLocalizations.of(context)!.noDescriptionFound,
+                        defaultTextStyle: context.textTheme.bodyLarge!,
+                      ),
+                    ),
                   ),
-                const SizedBox(height: 20),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 60, vertical: 10),
-                  child: SelectableText.rich(HTML.toTextSpan(
-                      context,
-                      (app.description != null &&
-                              app.description!.toString().trim().isNotEmpty)
-                          ? app.description!
-                          : AppLocalizations.of(context)!.noDescriptionFound,
-                      defaultTextStyle: context.textTheme.bodyLarge!)),
-                ),
-                ApTile(
-                  title: AppLocalizations.of(context)!.license,
-                  trailing:
-                      app.license ?? AppLocalizations.of(context)!.notAvailable,
-                ),
-                ApTile(
-                  title: AppLocalizations.of(context)!.authors,
-                  trailing: app.authors != null
-                      ? app.authors!
-                          .map((e) => '<a href="${e['url']}" >${e['name']}</a>')
-                          .join(', ')
-                      : AppLocalizations.of(context)!.notAvailable,
-                ),
-              ]),
+                  ApTile(
+                    title: AppLocalizations.of(context)!.license,
+                    trailing:
+                        app.license ??
+                        AppLocalizations.of(context)!.notAvailable,
+                  ),
+                  ApTile(
+                    title: AppLocalizations.of(context)!.authors,
+                    trailing: app.authors != null
+                        ? app.authors!
+                              .map(
+                                (e) =>
+                                    '<a href="${e['url']}" >${e['name']}</a>',
+                              )
+                              .join(', ')
+                        : AppLocalizations.of(context)!.notAvailable,
+                  ),
+                ],
+              ),
             ),
-          )
+          ),
         ],
       ),
     );
@@ -278,8 +307,12 @@ class DownloadDialog extends StatefulHookWidget {
   final Widget appIcon;
   final void Function(Map<String, String>)? onEndPressed;
 
-  const DownloadDialog(this.response, this.appIcon, this.onEndPressed,
-      {super.key});
+  const DownloadDialog(
+    this.response,
+    this.appIcon,
+    this.onEndPressed, {
+    super.key,
+  });
 
   @override
   State<DownloadDialog> createState() => _DownloadDialogState();
@@ -299,11 +332,13 @@ class _DownloadDialogState extends State<DownloadDialog> {
       items: (index) {
         var releaseItems = downloadItems[index].items;
         return List.generate(releaseItems.length, (idx) {
-          var checkedValue =
-              useState(checkmap.value.containsKey(releaseItems[idx].url));
+          var checkedValue = useState(
+            checkmap.value.containsKey(releaseItems[idx].url),
+          );
           checkmap.addListener(() {
-            checkedValue.value =
-                checkmap.value.containsKey(releaseItems[idx].url);
+            checkedValue.value = checkmap.value.containsKey(
+              releaseItems[idx].url,
+            );
           });
           return CheckboxListTile(
             title: Text(releaseItems[idx].name),
@@ -311,11 +346,14 @@ class _DownloadDialogState extends State<DownloadDialog> {
             value: checkedValue.value,
             onChanged: (newValue) {
               if (checkmap.value.containsKey(releaseItems[idx].url)) {
-                checkmap.value
-                    .removeWhere((key, value) => key == releaseItems[idx].url);
+                checkmap.value.removeWhere(
+                  (key, value) => key == releaseItems[idx].url,
+                );
               } else {
                 checkmap.value.putIfAbsent(
-                    releaseItems[idx].url, () => releaseItems[idx].name);
+                  releaseItems[idx].url,
+                  () => releaseItems[idx].name,
+                );
               }
               // ignore: invalid_use_of_visible_for_testing_member, invalid_use_of_protected_member
               checkmap.notifyListeners();

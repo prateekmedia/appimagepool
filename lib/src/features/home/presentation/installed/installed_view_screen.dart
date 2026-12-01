@@ -21,8 +21,9 @@ class InstalledViewScreen extends ConsumerStatefulWidget {
 class _InstalledViewState extends ConsumerState<InstalledViewScreen> {
   @override
   Widget build(context) {
-    InstalledViewState installedViewState =
-        ref.watch(installedViewStateProvider);
+    InstalledViewState installedViewState = ref.watch(
+      installedViewStateProvider,
+    );
     return installedViewState.listInstalled.isNotEmpty
         ? SingleChildScrollView(
             controller: ScrollController(),
@@ -33,8 +34,9 @@ class _InstalledViewState extends ConsumerState<InstalledViewScreen> {
                   itemBuilder: (_, index) {
                     final i = installedViewState.listInstalled[index];
 
-                    final integratedIndex =
-                        installedViewState.integratedIndex(i.path);
+                    final integratedIndex = installedViewState.integratedIndex(
+                      i.path,
+                    );
                     bool isIntegrated = integratedIndex >= 0;
 
                     return ListTile(
@@ -54,10 +56,10 @@ class _InstalledViewState extends ConsumerState<InstalledViewScreen> {
                                 : AppLocalizations.of(context)!.integrate,
                             onPressed: () =>
                                 installedViewState.integrateOrRemove(
-                              file: i,
-                              isIntegrated: isIntegrated,
-                              index: integratedIndex,
-                            ),
+                                  file: i,
+                                  isIntegrated: isIntegrated,
+                                  index: integratedIndex,
+                                ),
                             icon: Icon(
                               isIntegrated ? LucideIcons.x : LucideIcons.check,
                             ),
@@ -72,7 +74,9 @@ class _InstalledViewState extends ConsumerState<InstalledViewScreen> {
                           ),
                         ],
                       ),
-                      onTap: () => ref.read(programUtilsProvider).runProgram(
+                      onTap: () => ref
+                          .read(programUtilsProvider)
+                          .runProgram(
                             location: path.dirname(i.path),
                             program: path.basename(i.path),
                           ),
@@ -82,13 +86,15 @@ class _InstalledViewState extends ConsumerState<InstalledViewScreen> {
               ),
             ),
           )
-        : Consumer(builder: (context, ref, _) {
-            final downloadPath = ref.watch(downloadPathProvider);
-            return Center(
-              child: Text(
-                '${AppLocalizations.of(context)!.noAppImageInThisRelease} $downloadPath',
-              ),
-            );
-          });
+        : Consumer(
+            builder: (context, ref, _) {
+              final downloadPath = ref.watch(downloadPathProvider);
+              return Center(
+                child: Text(
+                  '${AppLocalizations.of(context)!.noAppImageInThisRelease} $downloadPath',
+                ),
+              );
+            },
+          );
   }
 }

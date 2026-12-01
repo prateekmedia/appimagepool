@@ -68,9 +68,9 @@ class InstalledViewState extends ChangeNotifier {
     _content = _localPathService.getDirectory;
     listInstalled = Directory(_downloadPath).existsSync()
         ? Directory(_downloadPath)
-            .listSync()
-            .where((element) => element.path.endsWith('.AppImage'))
-            .toList()
+              .listSync()
+              .where((element) => element.path.endsWith('.AppImage'))
+              .toList()
         : [];
     notifyListeners();
   }

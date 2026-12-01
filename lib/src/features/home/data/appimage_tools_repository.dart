@@ -8,8 +8,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:path/path.dart' as p;
 
-final appimageToolsRepositoryProvider =
-    Provider<AppimageToolsRepository>((ref) {
+final appimageToolsRepositoryProvider = Provider<AppimageToolsRepository>((
+  ref,
+) {
   return AppimageToolsRepository(ref.watch(localPathServiceProvider));
 });
 
@@ -36,20 +37,13 @@ class AppimageToolsRepository {
     );
 
     //Extract AppImage's Content
-    await Process.run(
-      file.path,
-      ["--appimage-extract"],
-      workingDirectory: tempDir,
-    );
+    await Process.run(file.path, [
+      "--appimage-extract",
+    ], workingDirectory: tempDir);
 
-    final checksum = (await Process.run(
-      'md5sum',
-      [file.path],
-    ))
-        .stdout
-        .toString()
-        .split(' ')[0]
-        .trim();
+    final checksum = (await Process.run('md5sum', [
+      file.path,
+    ])).stdout.toString().split(' ')[0].trim();
 
     var newPath =
         p.withoutExtension(file.path) + '_$checksum' + p.extension(file.path);
@@ -67,55 +61,35 @@ class AppimageToolsRepository {
       var desktopFile = Directory(squashDir)
           .listSync()
           .firstWhere((element) => p.extension(element.path) == ".desktop");
-      await desktopFile
-          .moveResolvedFile(_localPathService.applicationsDir + desktopfilename);
+      await desktopFile.moveResolvedFile(
+        _localPathService.applicationsDir + desktopfilename,
+      );
       String execPath = (await Process.run(
         "grep",
-        [
-          "^Exec=",
-          desktopfilename,
-        ],
+        ["^Exec=", desktopfilename],
         runInShell: true,
         workingDirectory: _localPathService.applicationsDir,
-      ))
-          .stdout
-          .split("=")[1]
-          .split(' ')[0]
-          .trim();
+      )).stdout.split("=")[1].split(' ')[0].trim();
 
       iconName = (await Process.run(
         "grep",
-        [
-          "^Icon=",
-          desktopfilename,
-        ],
+        ["^Icon=", desktopfilename],
         runInShell: true,
         workingDirectory: _localPathService.applicationsDir,
-      ))
-          .stdout
-          .split("=")[1]
-          .trim();
+      )).stdout.split("=")[1].trim();
 
       // Update desktop file
-      await Process.run(
-        "sed",
-        [
-          "s:Exec=$execPath:Exec=$newPath:g",
-          desktopfilename,
-          "-i",
-        ],
-        workingDirectory: _localPathService.applicationsDir,
-      );
+      await Process.run("sed", [
+        "s:Exec=$execPath:Exec=$newPath:g",
+        desktopfilename,
+        "-i",
+      ], workingDirectory: _localPathService.applicationsDir);
 
-      await Process.run(
-        "sed",
-        [
-          "s:Icon=$iconName:Icon=aip_${iconName}_$checksum:",
-          "-i",
-          desktopfilename,
-        ],
-        workingDirectory: _localPathService.applicationsDir,
-      );
+      await Process.run("sed", [
+        "s:Icon=$iconName:Icon=aip_${iconName}_$checksum:",
+        "-i",
+        desktopfilename,
+      ], workingDirectory: _localPathService.applicationsDir);
     } catch (e) {
       debugPrint("$e");
     }
@@ -126,33 +100,34 @@ class AppimageToolsRepository {
     if (iconsDir.existsSync()) {
       for (FileSystemEntity icon in iconsDir.listSync(recursive: true)) {
         if (icon is File) {
-          icon.moveFile(p.dirname(icon.path) +
-              '/aip_' +
-              p.basenameWithoutExtension(icon.path) +
-              '_$checksum' +
-              p.extension(icon.path));
+          icon.moveFile(
+            p.dirname(icon.path) +
+                '/aip_' +
+                p.basenameWithoutExtension(icon.path) +
+                '_$checksum' +
+                p.extension(icon.path),
+          );
         }
       }
 
-      (await Process.run(
-        "cp",
-        ["-r", "./usr/share/icons", localShareDir],
-        workingDirectory: squashDir,
-      ));
+      (await Process.run("cp", [
+        "-r",
+        "./usr/share/icons",
+        localShareDir,
+      ], workingDirectory: squashDir));
     } else if (iconName != null) {
       // No icons in {squashDir}/usr/share/icons, search in top-level folder
       try {
-        var icon = Directory(squashDir)
-            .listSync()
-            .firstWhere((element) =>
-                p.basenameWithoutExtension(element.path) == iconName
-                && ['.png', '.svg'].contains(p.extension(element.path))
-            );
+        var icon = Directory(squashDir).listSync().firstWhere(
+          (element) =>
+              p.basenameWithoutExtension(element.path) == iconName &&
+              ['.png', '.svg'].contains(p.extension(element.path)),
+        );
 
         if (icon is File) {
           if (!icon.resolveSymbolicLinksSync().startsWith(squashDir + "/")) {
             throw FileSystemException(
-              'Symlink for icon points out of the AppDir boundary'
+              'Symlink for icon points out of the AppDir boundary',
             );
           }
 
@@ -168,7 +143,7 @@ class AppimageToolsRepository {
 
           var iconFilename = "aip_${iconName}_${checksum}${iconExt}";
           icon.moveResolvedFile(
-            localShareDir + "/icons/hicolor/${sizeName}/apps/${iconFilename}"
+            localShareDir + "/icons/hicolor/${sizeName}/apps/${iconFilename}",
           );
         }
       } catch (e) {
@@ -195,14 +170,12 @@ class AppimageToolsRepository {
         ],
         runInShell: true,
         workingDirectory: _localPathService.applicationsDir,
-      ))
-          .stdout
-          .split("=")[1]
-          .trim();
+      )).stdout.split("=")[1].trim();
     } on RangeError {}
 
-    for (var icon
-        in Directory(_localPathService.iconsDir).listSync(recursive: true)) {
+    for (var icon in Directory(
+      _localPathService.iconsDir,
+    ).listSync(recursive: true)) {
       if (p.basenameWithoutExtension(icon.path) == iconName) {
         await icon.delete();
       }
@@ -218,9 +191,7 @@ class AppimageToolsRepository {
       p.dirname(file.path) +
           '/' +
           basenl.sublist(0, basenl.length - 1).join('_') +
-          p.extension(
-            file.path,
-          ),
+          p.extension(file.path),
     );
   }
 

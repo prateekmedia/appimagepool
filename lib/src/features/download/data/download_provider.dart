@@ -30,8 +30,9 @@ class DownloadPathNotifier extends Notifier<String> {
   }
 }
 
-final downloadProvider =
-    ChangeNotifierProvider<DownloadingStatusNotifier>((ref) {
+final downloadProvider = ChangeNotifierProvider<DownloadingStatusNotifier>((
+  ref,
+) {
   return DownloadingStatusNotifier(ref);
 });
 
@@ -84,34 +85,42 @@ class DownloadingStatusNotifier extends ChangeNotifier {
       ),
     );
     refresh();
-    await Dio().download(url, location + name,
-        onReceiveProgress: (recieved, total) {
-      final item = downloadList[downloadList.indexWhere(
-        (element) =>
-            (element.name == name) && (element.downloadLocation == location),
-      )];
-      item.actualBytes = recieved;
-      item.totalBytes = total;
-      refresh();
-    }, cancelToken: cancelToken).whenComplete(() async {
-      decrement();
-      if (!cancelToken.isCancelled) {
-        if (Platform.isLinux) {
-          final client = NotificationsClient();
-          await client.notify(
-            l10n.downloadCompleted,
-            body: '$name ${l10n.hasBeenDownloadedSuccessfully}',
-            appName: 'AppImage Pool',
-            appIcon: 'success',
-          );
-          await client.close();
-        }
+    await Dio()
+        .download(
+          url,
+          location + name,
+          onReceiveProgress: (recieved, total) {
+            final item =
+                downloadList[downloadList.indexWhere(
+                  (element) =>
+                      (element.name == name) &&
+                      (element.downloadLocation == location),
+                )];
+            item.actualBytes = recieved;
+            item.totalBytes = total;
+            refresh();
+          },
+          cancelToken: cancelToken,
+        )
+        .whenComplete(() async {
+          decrement();
+          if (!cancelToken.isCancelled) {
+            if (Platform.isLinux) {
+              final client = NotificationsClient();
+              await client.notify(
+                l10n.downloadCompleted,
+                body: '$name ${l10n.hasBeenDownloadedSuccessfully}',
+                appName: 'AppImage Pool',
+                appIcon: 'success',
+              );
+              await client.close();
+            }
 
-        ProgramUtils.makeProgramExecutable(
-          location: location,
-          program: name,
-        );
-      }
-    });
+            ProgramUtils.makeProgramExecutable(
+              location: location,
+              program: name,
+            );
+          }
+        });
   }
 }

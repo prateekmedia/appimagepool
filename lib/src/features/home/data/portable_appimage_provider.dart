@@ -5,8 +5,8 @@ import 'package:hooks_riverpod/legacy.dart';
 
 final portableAppImageProvider =
     ChangeNotifierProvider<PortableAppImageNotifier>(
-  (ref) => PortableAppImageNotifier(ref),
-);
+      (ref) => PortableAppImageNotifier(ref),
+    );
 
 class PortableAppImageNotifier extends ChangeNotifier {
   final Ref ref;

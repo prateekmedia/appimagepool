@@ -40,9 +40,7 @@ class CustomDialogBox extends HookConsumerWidget {
           child: ClipOval(child: img),
         ),
       ],
-      end: [
-        ?endItem,
-      ],
+      end: [?endItem],
       children: [
         Column(
           mainAxisSize: MainAxisSize.min,
@@ -51,10 +49,7 @@ class CustomDialogBox extends HookConsumerWidget {
               isExpanded: true,
               value: selectedIndex.value,
               underline: Container(),
-              icon: const Icon(
-                LucideIcons.chevronsUpDown,
-                size: 16,
-              ),
+              icon: const Icon(LucideIcons.chevronsUpDown, size: 16),
               onChanged: (val) {
                 selectedIndex.value = val!;
                 if (onVersionChange != null) onVersionChange!(val);
@@ -91,16 +86,9 @@ class CustomDialogBox extends HookConsumerWidget {
             ),
             const SizedBox(height: 15),
             if (currentItem.isNotEmpty)
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: currentItem,
-                ),
-              )
+              Flexible(child: ListView(shrinkWrap: true, children: currentItem))
             else
-              Text(
-                AppLocalizations.of(context)!.noAppImageInThisRelease,
-              ),
+              Text(AppLocalizations.of(context)!.noAppImageInThisRelease),
           ],
         ),
       ],

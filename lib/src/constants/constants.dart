@@ -29,21 +29,9 @@ List<Credits> developers = [
 ];
 
 List<Credits> translators = [
-  Credits(
-    name: "Heimen Stoffels",
-    username: "Vistaus",
-    description: "Dutch",
-  ),
-  Credits(
-    name: "Luna",
-    username: "Rinnray",
-    description: "Swedish",
-  ),
-  Credits(
-    name: "Artem",
-    username: "Sovenok-Hacker",
-    description: "Russian",
-  ),
+  Credits(name: "Heimen Stoffels", username: "Vistaus", description: "Dutch"),
+  Credits(name: "Luna", username: "Rinnray", description: "Swedish"),
+  Credits(name: "Artem", username: "Sovenok-Hacker", description: "Russian"),
   Credits(
     name: "Nushan Kodikara",
     username: "nushankodikara",
@@ -54,36 +42,12 @@ List<Credits> translators = [
     username: "mnipritom",
     description: "Chinese (Simplified)",
   ),
-  Credits(
-    name: "Git-Fal7",
-    username: "Git-Fal7",
-    description: "Arabic",
-  ),
-  Credits(
-    name: "Mohamed Emad",
-    username: "Hulxv",
-    description: "Arabic",
-  ),
-  Credits(
-    name: "p-bo",
-    username: "p-bo",
-    description: "Czech",
-  ),
-  Credits(
-    name: "José Vidal",
-    username: "josevidalrt",
-    description: "Spanish",
-  ),
-  Credits(
-    name: "Eshagh",
-    username: "eshagh79",
-    description: "Persian",
-  ),
-  Credits(
-    name: "rojack",
-    username: "rojack96",
-    description: "Italian",
-  )
+  Credits(name: "Git-Fal7", username: "Git-Fal7", description: "Arabic"),
+  Credits(name: "Mohamed Emad", username: "Hulxv", description: "Arabic"),
+  Credits(name: "p-bo", username: "p-bo", description: "Czech"),
+  Credits(name: "José Vidal", username: "josevidalrt", description: "Spanish"),
+  Credits(name: "Eshagh", username: "eshagh79", description: "Persian"),
+  Credits(name: "rojack", username: "rojack96", description: "Italian"),
 ];
 
 const mobileWidth = 800;
