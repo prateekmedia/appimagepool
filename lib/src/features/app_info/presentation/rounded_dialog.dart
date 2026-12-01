@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'package:appimagepool/src/utils/utils.dart';
@@ -14,14 +14,14 @@ class RoundedDialog extends HookConsumerWidget {
   final List<Widget>? end;
 
   const RoundedDialog({
-    Key? key,
+    super.key,
     required this.children,
     this.height = 310,
     this.width = 310,
     this.start,
     this.title,
     this.end,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context, ref) {

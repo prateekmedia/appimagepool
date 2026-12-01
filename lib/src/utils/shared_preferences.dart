@@ -11,7 +11,7 @@ class MyPrefs {
 
   late SharedPreferences _prefs;
 
-  init() async {
+  Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
   }
 

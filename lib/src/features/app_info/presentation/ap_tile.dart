@@ -1,14 +1,14 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_html_css/simple_html_css.dart';
 
 import 'package:appimagepool/src/utils/utils.dart';
 
 class ApTile extends StatelessWidget {
   const ApTile({
-    Key? key,
+    super.key,
     required this.title,
     required this.trailing,
-  }) : super(key: key);
+  });
 
   final String title;
   final String trailing;
@@ -26,7 +26,7 @@ class ApTile extends StatelessWidget {
           context,
           trailing,
           linksCallback: (link) => link.toString().launchIt(),
-          defaultTextStyle: context.textTheme.bodyText1!
+          defaultTextStyle: context.textTheme.bodyLarge!
               .copyWith(fontWeight: FontWeight.w500),
         ),
       ),

@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:appimagepool/src/features/download/data/download_provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:libadwaita/libadwaita.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'package:appimagepool/src/utils/utils.dart';
@@ -12,7 +12,7 @@ import 'package:appimagepool/translations/translations.dart';
 import '../../download/domain/query_app.dart';
 
 class DownloadButton extends HookConsumerWidget {
-  const DownloadButton({Key? key}) : super(key: key);
+  const DownloadButton({super.key});
 
   @override
   Widget build(BuildContext context, ref) {
@@ -48,13 +48,14 @@ class DownloadButton extends HookConsumerWidget {
                   }
 
                   return PopupMenuItem<String>(
+                    value: i.name,
                     child: Tooltip(
                       message: i.name,
                       child: ListTile(
                         title: Text(
                           i.name,
                           overflow: TextOverflow.ellipsis,
-                          style: context.textTheme.bodyText1,
+                          style: context.textTheme.bodyLarge,
                         ),
                         focusColor: Colors.transparent,
                         hoverColor: Colors.transparent,
@@ -96,7 +97,6 @@ class DownloadButton extends HookConsumerWidget {
                             : () {},
                       ),
                     ),
-                    value: i.name,
                   );
                 },
               ).toList(),
@@ -108,7 +108,8 @@ class DownloadButton extends HookConsumerWidget {
   }
 }
 
-downloadApp(BuildContext context, Map<String, String> checkmap, WidgetRef ref) {
+void downloadApp(
+    BuildContext context, Map<String, String> checkmap, WidgetRef ref) {
   for (var item in checkmap.entries) {
     ref
         .watch(downloadProvider)

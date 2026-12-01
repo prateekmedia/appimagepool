@@ -1,16 +1,15 @@
 import 'dart:io';
 
 import 'package:appimagepool/src/entities/credits.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:appimagepool/translations/translations.dart';
-import '../utils/utils.dart';
 
-String localShareDir = (Platform.environment["HOME"] ?? "") + "/.local/share";
+String localShareDir = '${Platform.environment["HOME"] ?? ""}/.local/share';
 
-String applicationsDir = localShareDir + "/applications/";
+String applicationsDir = '$localShareDir/applications/';
 
-String iconsDir = localShareDir + "/icons/";
+String iconsDir = '$localShareDir/icons/';
 
 const String appName = "AppImage Pool";
 
@@ -20,8 +19,6 @@ const String prefixUrl =
 const String github = "https://github.com/";
 
 const String projectUrl = "https://github.com/prateekmedia/appimagepool";
-
-const String appimageWebsite = "https://appimage.org/";
 
 List<Credits> developers = [
   Credits(
@@ -88,12 +85,6 @@ List<Credits> translators = [
     description: "Italian",
   )
 ];
-
-TextStyle linkStyle(BuildContext context, [bool showUnderline = true]) =>
-    TextStyle(
-      color: context.isDark ? Colors.lightBlue[400] : Colors.blue,
-      decoration: showUnderline ? TextDecoration.underline : null,
-    );
 
 const mobileWidth = 800;
 Widget brokenImageWidget = const Icon(LucideIcons.helpCircle);

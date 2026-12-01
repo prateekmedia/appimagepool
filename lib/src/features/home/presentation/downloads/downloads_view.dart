@@ -1,10 +1,9 @@
 import 'dart:io';
 
 import 'package:appimagepool/src/features/download/data/download_provider.dart';
-import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:libadwaita/libadwaita.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import 'package:appimagepool/src/utils/utils.dart';
@@ -13,7 +12,7 @@ import 'package:appimagepool/translations/translations.dart';
 class DownloadsView extends HookConsumerWidget {
   final ValueNotifier<String> searchedTerm;
 
-  const DownloadsView({Key? key, required this.searchedTerm}) : super(key: key);
+  const DownloadsView({super.key, required this.searchedTerm});
 
   @override
   Widget build(context, ref) {
@@ -45,20 +44,20 @@ class DownloadsView extends HookConsumerWidget {
                     return ListTile(
                       title: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 3,
                         children: [
                           Text(
                             i.name,
                             overflow: TextOverflow.ellipsis,
-                            style: context.textTheme.bodyText1,
+                            style: context.textTheme.bodyLarge,
                           ),
-                          const Gap(3),
                           LinearProgressIndicator(
                             value: i.totalBytes != 0
                                 ? i.actualBytes / i.totalBytes
                                 : 0,
                             minHeight: 10,
                           ),
-                          const Gap(3),
+                          const SizedBox.shrink(),
                         ],
                       ),
                       focusColor: Colors.transparent,
@@ -86,7 +85,7 @@ class DownloadsView extends HookConsumerWidget {
                           }
                         },
                         icon: Icon(i.cancelToken.isCancelled
-                            ? LucideIcons.slash
+                            ? LucideIcons.ban
                             : (i.actualBytes != i.totalBytes ||
                                     i.actualBytes == 0)
                                 ? LucideIcons.x

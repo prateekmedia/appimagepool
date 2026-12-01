@@ -1,12 +1,11 @@
 import 'dart:ui';
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:gap/gap.dart';
 import 'package:libadwaita/libadwaita.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -32,7 +31,7 @@ class BrowseView extends StatefulHookWidget {
   final List? allItems;
 
   const BrowseView({
-    Key? key,
+    super.key,
     required this.context,
     required this.toggleSearch,
     required this.searchedTerm,
@@ -43,7 +42,7 @@ class BrowseView extends StatefulHookWidget {
     required this.categories,
     required this.featured,
     required this.allItems,
-  }) : super(key: key);
+  });
 
   @override
   State<BrowseView> createState() => _BrowseViewState();
@@ -51,7 +50,7 @@ class BrowseView extends StatefulHookWidget {
 
 class _BrowseViewState extends State<BrowseView>
     with AutomaticKeepAliveClientMixin {
-  final _controller = CarouselController();
+  final _controller = CarouselSliderController();
 
   @override
   Widget build(BuildContext context) {
@@ -80,14 +79,14 @@ class _BrowseViewState extends State<BrowseView>
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Icon(LucideIcons.wifiOff, size: 45),
-              const Gap(20),
+              const SizedBox(height: 20),
               Text(AppLocalizations.of(context)!.cantConnect,
-                  style: context.textTheme.headline1),
-              const Gap(12),
+                  style: context.textTheme.displayLarge),
+              const SizedBox(height: 12),
               Text(
                   "${AppLocalizations.of(context)!.youNeedInternetConnectionToUse} $appName.",
-                  style: context.textTheme.headline4),
-              const Gap(20),
+                  style: context.textTheme.headlineMedium),
+              const SizedBox(height: 20),
               AdwButton(
                   onPressed: widget.getData,
                   child: Text(AppLocalizations.of(context)!.retry)),
@@ -96,11 +95,11 @@ class _BrowseViewState extends State<BrowseView>
         : widget.categories == null && widget.featured == null
             ? Column(
                 mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 20,
                 children: [
-                  SpinKitThreeBounce(color: context.textTheme.bodyText1!.color),
-                  const Gap(20),
+                  SpinKitThreeBounce(color: context.textTheme.bodyLarge!.color),
                   Text(AppLocalizations.of(context)!.fetchingSoftwares,
-                      style: context.textTheme.headline3),
+                      style: context.textTheme.displaySmall),
                 ],
               )
             : widget.searchedTerm.value.trim().isEmpty &&
@@ -115,7 +114,7 @@ class _BrowseViewState extends State<BrowseView>
                               horizontal: 26, vertical: 4),
                           child: Text(
                             AppLocalizations.of(context)!.featuredApps,
-                            style: context.textTheme.headline4,
+                            style: context.textTheme.headlineMedium,
                           ),
                         ),
                         MouseRegion(
@@ -158,9 +157,9 @@ class _BrowseViewState extends State<BrowseView>
                                             child: Container(
                                               color: context.isDark
                                                   ? Colors.grey.shade900
-                                                      .withOpacity(0.5)
+                                                      .withValues(alpha: 0.5)
                                                   : Colors.grey.shade300
-                                                      .withOpacity(0.5),
+                                                      .withValues(alpha: 0.5),
                                               height: 400,
                                               child: ClipRect(
                                                 child: BackdropFilter(
@@ -216,7 +215,7 @@ class _BrowseViewState extends State<BrowseView>
                                                               .ellipsis,
                                                           style: context
                                                               .textTheme
-                                                              .headline1,
+                                                              .displayLarge,
                                                         ),
                                                       )
                                                     ],
@@ -274,7 +273,7 @@ class _BrowseViewState extends State<BrowseView>
                             ],
                           ),
                         ),
-                        const Gap(5),
+                        const SizedBox(height: 5),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children:
@@ -293,17 +292,17 @@ class _BrowseViewState extends State<BrowseView>
                                       ? (context.isDark
                                               ? Colors.white
                                               : Colors.black)
-                                          .withOpacity(0.9)
+                                          .withValues(alpha: 0.9)
                                       : (context.isDark
                                               ? Colors.white
                                               : Colors.black)
-                                          .withOpacity(0.4),
+                                          .withValues(alpha: 0.4),
                                 ),
                               ),
                             );
                           }).toList(),
                         ),
-                        const Gap(20),
+                        const SizedBox(height: 20),
                         if (widget.categories != null)
                           Center(
                             child: Container(
@@ -325,7 +324,8 @@ class _BrowseViewState extends State<BrowseView>
                                       children: [
                                         Text(
                                           category.key,
-                                          style: context.textTheme.headline4,
+                                          style:
+                                              context.textTheme.headlineMedium,
                                         ),
                                         AdwButton.flat(
                                           onPressed: () {
@@ -338,10 +338,10 @@ class _BrowseViewState extends State<BrowseView>
                                           child: Row(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.center,
+                                            spacing: 5,
                                             children: [
                                               Text(AppLocalizations.of(context)!
                                                   .seeAll),
-                                              const Gap(5),
                                               const Icon(Icons.chevron_right,
                                                   size: 16),
                                             ],

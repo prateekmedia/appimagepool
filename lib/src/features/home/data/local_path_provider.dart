@@ -18,13 +18,13 @@ class LocalPathService {
   String _iconsDir =
       MyPrefs().prefs.getString('iconsDir') ?? constants.iconsDir;
 
-  dynamic get getDirectory {
+  List<String> get getDirectory {
     return Directory(applicationsDir).existsSync()
         ? Directory(applicationsDir)
             .listSync(recursive: false)
             .map((event) => path.basenameWithoutExtension(event.path))
             .toList()
-        : [];
+        : <String>[];
   }
 
   String get applicationsDir => _applicationsDir;

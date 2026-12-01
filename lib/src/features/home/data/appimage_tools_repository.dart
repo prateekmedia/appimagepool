@@ -1,13 +1,11 @@
 import 'dart:io';
-import 'dart:ui';
 
 import 'package:appimagepool/src/features/home/data/local_path_provider.dart';
 import 'package:appimagepool/src/constants/constants.dart';
 import 'package:appimagepool/src/utils/extensions/extensions.dart';
 import 'package:appimagepool/src/utils/program_utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 
 final appimageToolsRepositoryProvider =
@@ -24,9 +22,8 @@ class AppimageToolsRepository {
     int index,
     FileSystemEntity file,
   ) async {
-    String tempDir = (await getTemporaryDirectory()).path +
-        "/appimagepool_" +
-        p.basenameWithoutExtension(file.path);
+    String tempDir =
+        '${Directory.systemTemp.path}/appimagepool_${p.basenameWithoutExtension(file.path)}';
 
     // Create Temporary Directory
     Directory dir = Directory(tempDir);

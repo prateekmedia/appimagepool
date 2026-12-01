@@ -4,8 +4,7 @@ import 'package:appimagepool/src/features/home/application/reset_all.dart';
 import 'package:appimagepool/src/features/home/data/local_path_provider.dart';
 import 'package:appimagepool/src/features/home/data/portable_appimage_provider.dart';
 import 'package:appimagepool/src/features/theme/application/theme_mode.dart';
-import 'package:gap/gap.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:libadwaita/libadwaita.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -15,7 +14,7 @@ import 'package:appimagepool/src/utils/utils.dart';
 import 'package:appimagepool/translations/translations.dart';
 
 class PrefsDialog extends HookConsumerWidget {
-  const PrefsDialog({Key? key}) : super(key: key);
+  const PrefsDialog({super.key});
 
   @override
   Widget build(BuildContext context, ref) {
@@ -25,9 +24,10 @@ class PrefsDialog extends HookConsumerWidget {
     void browseFolder(int value) async {
       if (isBrowserActive.value == 0) {
         isBrowserActive.value = value;
-        var val = await FilePicker.platform.getDirectoryPath(
+        final uri = await FilePicker.pickDirectory(
           dialogTitle: AppLocalizations.of(context)!.chooseFolder,
         );
+        final val = uri?.toFilePath();
 
         if (val != null && val.isNotEmpty) {
           switch (value) {
@@ -127,7 +127,7 @@ class PrefsDialog extends HookConsumerWidget {
             ),
           ],
         ),
-        const Gap(8),
+        const SizedBox(height: 8),
         Row(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [

@@ -1,7 +1,6 @@
 import 'package:appimagepool/src/features/app_info/presentation/app_info.dart';
-import 'package:gap/gap.dart';
 import 'package:libadwaita/libadwaita.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -15,7 +14,7 @@ import '../../application/view_type.dart';
 class GridOfApps extends StatefulWidget {
   final List itemList;
 
-  const GridOfApps({Key? key, required this.itemList}) : super(key: key);
+  const GridOfApps({super.key, required this.itemList});
 
   @override
   State<GridOfApps> createState() => _GridOfAppsState();
@@ -72,7 +71,7 @@ class _GridOfAppsState extends State<GridOfApps> {
                                         : SvgPicture.network(app.iconUrl!)
                                     : brokenImageWidget,
                               ),
-                              const Gap(10),
+                              const SizedBox(width: 10),
                               Flexible(
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
@@ -87,7 +86,7 @@ class _GridOfAppsState extends State<GridOfApps> {
                                                 .notAvailable,
                                         overflow: TextOverflow.ellipsis,
                                         maxLines: 1,
-                                        style: context.textTheme.bodyText1!
+                                        style: context.textTheme.bodyLarge!
                                             .copyWith(
                                                 color: context.isDark
                                                     ? Colors.white
@@ -101,7 +100,7 @@ class _GridOfAppsState extends State<GridOfApps> {
                                             .replaceAll(RegExp(r"<[^>]*>"), ''),
                                         overflow: TextOverflow.ellipsis,
                                         maxLines: 1,
-                                        style: context.textTheme.bodyText1!
+                                        style: context.textTheme.bodyLarge!
                                             .copyWith(
                                                 color: context.isDark
                                                     ? Colors.white
@@ -176,7 +175,7 @@ class _GridOfAppsState extends State<GridOfApps> {
                                   AppLocalizations.of(context)!.notAvailable,
                               overflow: TextOverflow.ellipsis,
                               maxLines: 1,
-                              style: context.textTheme.bodyText1!.copyWith(
+                              style: context.textTheme.bodyLarge!.copyWith(
                                   color: context.isDark
                                       ? Colors.white
                                       : Colors.grey[900]),
