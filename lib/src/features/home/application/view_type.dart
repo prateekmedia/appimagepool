@@ -1,19 +1,22 @@
-import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:appimagepool/src/utils/utils.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-final viewTypeProvider = StateNotifierProvider<ViewTypeNotifier, int>((ref) {
-  return ViewTypeNotifier(MyPrefs().prefs.getInt('viewType') ?? 0);
-});
+final viewTypeProvider = NotifierProvider<ViewTypeNotifier, int>(
+  ViewTypeNotifier.new,
+);
 
-class ViewTypeNotifier extends StateNotifier<int> {
-  ViewTypeNotifier(state) : super(state);
+class ViewTypeNotifier extends Notifier<int> {
+  @override
+  int build() {
+    return MyPrefs().prefs.getInt('viewType') ?? 0;
+  }
 
-  update() {
+  void update() {
     state = state == 1 ? 0 : state + 1;
     MyPrefs().prefs.setInt('viewType', state);
   }
 
-  reset() {
+  void reset() {
     state = 0;
     MyPrefs().prefs.remove('viewType');
   }

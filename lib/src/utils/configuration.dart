@@ -1,38 +1,31 @@
-import 'dart:async';
-
 import 'package:appimagepool/src/utils/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:window_manager/window_manager.dart';
 
 abstract class ConfigurationImpl {
-  Future init();
+  Future<void> init();
 }
 
 class Configuration extends ConfigurationImpl {
-  static const windowOptions = WindowOptions(
-    size: Size(1000, 600),
-    minimumSize: Size(400, 450),
-    skipTaskbar: false,
-    backgroundColor: Colors.transparent,
-    titleBarStyle: TitleBarStyle.hidden,
-    title: 'AppImage Pool',
-  );
+  static void initWindowManager() {
+    final window = WindowManager.instance.getCurrent();
+    if (window == null) return;
 
-  static Future<void> initWindowManager() async {
-    await windowManager.ensureInitialized();
-
-    unawaited(
-      windowManager.waitUntilReadyToShow(windowOptions, () async {
-        await windowManager.setAsFrameless();
-        await windowManager.show();
-        await windowManager.focus();
-      }),
-    );
+    window
+      ..title = 'AppImage Pool'
+      ..setSize(const Size(1000, 600).toNative(), false)
+      ..minimumSize = const Size(400, 450).toNative()
+      ..isVisibleInTaskbar = true
+      ..backgroundColor = Colors.transparent.toNative()
+      ..titleBarStyle = TitleBarStyle.hidden
+      ..setFrameless(true)
+      ..show()
+      ..focus();
   }
 
   @override
-  init() async {
-    await initWindowManager();
+  Future<void> init() async {
+    initWindowManager();
     await MyPrefs().init();
   }
 }

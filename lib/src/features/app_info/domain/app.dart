@@ -21,20 +21,26 @@ class App {
     this.license,
   });
 
-  static App fromItem(item) {
+  static App fromItem(Map<String, dynamic> item) {
+    final icons = item['icons'] as List?;
+    final firstIcon = icons != null && icons.isNotEmpty
+        ? icons[0] as String
+        : null;
     return App(
-      name: item['name'].replaceAll('_', ' ').replaceAll('-', ' '),
-      description: item['description'],
-      iconUrl: item['icons'] != null
-          ? item['icons'][0].startsWith('http')
-              ? item['icons'][0]
-              : prefixUrl + item['icons'][0]
+      name: (item['name'] as String?)
+          ?.replaceAll('_', ' ')
+          .replaceAll('-', ' '),
+      description: item['description'] as String?,
+      iconUrl: firstIcon != null
+          ? firstIcon.startsWith('http')
+                ? firstIcon
+                : prefixUrl + firstIcon
           : null,
-      categories: item['categories'],
-      screenshotsUrl: item['screenshots'],
-      url: item['links'],
-      authors: item['authors'],
-      license: item['license'],
+      categories: item['categories'] as List?,
+      screenshotsUrl: item['screenshots'] as List?,
+      url: item['links'] as List?,
+      authors: item['authors'] as List?,
+      license: item['license'] as String?,
     );
   }
 }

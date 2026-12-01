@@ -24,13 +24,12 @@ class QueryApp {
     CancelToken? cancelToken,
     int? actualBytes,
     int? totalBytes,
-  }) =>
-      QueryApp(
-        name: name ?? this.name,
-        url: url ?? this.url,
-        cancelToken: cancelToken ?? this.cancelToken,
-        downloadLocation: downloadLocation ?? this.downloadLocation,
-        actualBytes: actualBytes ?? this.actualBytes,
-        totalBytes: totalBytes ?? this.totalBytes,
-      );
+  }) => QueryApp(
+    name: name ?? this.name,
+    url: url ?? this.url,
+    cancelToken: cancelToken ?? this.cancelToken,
+    downloadLocation: downloadLocation ?? this.downloadLocation,
+    actualBytes: actualBytes ?? this.actualBytes,
+    totalBytes: totalBytes ?? this.totalBytes,
+  );
 }

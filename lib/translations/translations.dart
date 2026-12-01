@@ -1,1 +1,1 @@
-export 'package:flutter_gen/gen_l10n/app_locals.dart';
+export 'app_locals.dart';

@@ -5,7 +5,7 @@ description: appimagepool
 grade: stable
 
 confinement: strict
-base: core18
+base: core24
 icon: assets/appimagepool.svg
 
 parts:
@@ -14,11 +14,14 @@ parts:
     source: https://github.com/prateekmedia/appimagepool.git
     source-tag: 5.1.0
     flutter-target: lib/main.dart
+    build-packages:
+      - libx11-dev
+      - libxi-dev
 
 apps:
   appimagepool:
     command: bin/appimagepool
-    extensions: [flutter-stable]
+    extensions: [gnome]
     plugs:
       - desktop
       - desktop-legacy

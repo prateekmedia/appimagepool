@@ -33,6 +33,7 @@ com.prateekmedia*
 .pub-cache/
 .pub/
 build/
+lib/translations/app_locals*.dart
 target/
 
 # Android related

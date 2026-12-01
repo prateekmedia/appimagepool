@@ -1,16 +1,18 @@
 import 'package:appimagepool/src/utils/shared_preferences.dart';
 import 'package:flutter/widgets.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/legacy.dart';
 
 final portableAppImageProvider =
     ChangeNotifierProvider<PortableAppImageNotifier>(
-        (ref) => PortableAppImageNotifier(ref));
+      (ref) => PortableAppImageNotifier(ref),
+    );
 
 class PortableAppImageNotifier extends ChangeNotifier {
-  final ChangeNotifierProviderRef ref;
+  final Ref ref;
   PortableAppImageNotifier(this.ref);
-  refresh() => notifyListeners();
+
+  void refresh() => notifyListeners();
 
   bool _isPortableHome = MyPrefs().prefs.getBool('is_portable_home') ?? false;
   bool _isPortableConfig =
@@ -31,7 +33,7 @@ class PortableAppImageNotifier extends ChangeNotifier {
     refresh();
   }
 
-  reset() {
+  void reset() {
     _isPortableHome = false;
     _isPortableConfig = false;
     MyPrefs().prefs.remove('is_portable_home');

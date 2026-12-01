@@ -1,5 +1,5 @@
 import 'package:adwaita/adwaita.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
   static ThemeData get light => AdwaitaThemeData.light();

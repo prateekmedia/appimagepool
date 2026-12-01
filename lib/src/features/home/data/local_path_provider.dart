@@ -5,8 +5,9 @@ import 'package:appimagepool/src/utils/shared_preferences.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:path/path.dart' as path;
 
-final localPathServiceProvider =
-    Provider<LocalPathService>((ref) => LocalPathService(ref));
+final localPathServiceProvider = Provider<LocalPathService>(
+  (ref) => LocalPathService(ref),
+);
 
 class LocalPathService {
   LocalPathService(this.ref);
@@ -18,13 +19,13 @@ class LocalPathService {
   String _iconsDir =
       MyPrefs().prefs.getString('iconsDir') ?? constants.iconsDir;
 
-  dynamic get getDirectory {
+  List<String> get getDirectory {
     return Directory(applicationsDir).existsSync()
         ? Directory(applicationsDir)
-            .listSync(recursive: false)
-            .map((event) => path.basenameWithoutExtension(event.path))
-            .toList()
-        : [];
+              .listSync(recursive: false)
+              .map((event) => path.basenameWithoutExtension(event.path))
+              .toList()
+        : <String>[];
   }
 
   String get applicationsDir => _applicationsDir;

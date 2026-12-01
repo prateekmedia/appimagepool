@@ -1,43 +1,46 @@
 import 'dart:io';
 
+import 'package:appimagepool/src/utils/utils.dart';
+import 'package:appimagepool/translations/translations.dart';
+import 'package:desktop_notifications/desktop_notifications.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/widgets.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hooks_riverpod/legacy.dart';
 import 'package:path/path.dart' as path;
-import 'package:desktop_notifications/desktop_notifications.dart';
-
-import 'package:appimagepool/src/utils/utils.dart';
-import 'package:appimagepool/translations/translations.dart';
 
 import '../domain/query_app.dart';
 
-final downloadPathProvider =
-    StateNotifierProvider<DownloadPathNotifier, String>((ref) {
-  return DownloadPathNotifier(MyPrefs().prefs.getString('path') ??
-      path.join(Platform.environment['HOME']!, 'Applications') + '/');
-});
+final downloadPathProvider = NotifierProvider<DownloadPathNotifier, String>(
+  DownloadPathNotifier.new,
+);
 
-class DownloadPathNotifier extends StateNotifier<String> {
-  DownloadPathNotifier(state) : super(state);
+class DownloadPathNotifier extends Notifier<String> {
+  @override
+  String build() {
+    return MyPrefs().prefs.getString('path') ??
+        '${path.join(Platform.environment['HOME']!, 'Applications')}/';
+  }
 
   set update(String? value) {
     if (value != null) {
-      state = value.endsWith('/') ? value : value + '/';
+      state = value.endsWith('/') ? value : '$value/';
       MyPrefs().prefs.setString('path', state);
     }
   }
 }
 
-final downloadProvider =
-    ChangeNotifierProvider<DownloadingStatusNotifier>((ref) {
+final downloadProvider = ChangeNotifierProvider<DownloadingStatusNotifier>((
+  ref,
+) {
   return DownloadingStatusNotifier(ref);
 });
 
 class DownloadingStatusNotifier extends ChangeNotifier {
-  final ChangeNotifierProviderRef ref;
+  final Ref ref;
   DownloadingStatusNotifier(this.ref);
-  refresh() => notifyListeners();
+
+  void refresh() => notifyListeners();
 
   int downloadCount = 0;
 
@@ -53,16 +56,18 @@ class DownloadingStatusNotifier extends ChangeNotifier {
 
   List<QueryApp> downloadList = [];
 
-  addDownload(
-      {required String url,
-      required String name,
-      required BuildContext context}) async {
-    var location = ref.watch(downloadPathProvider);
+  Future<void> addDownload({
+    required String url,
+    required String name,
+    required BuildContext context,
+  }) async {
+    final l10n = AppLocalizations.of(context)!;
+    final location = ref.watch(downloadPathProvider);
     if (!Directory(location).existsSync()) {
       try {
         Directory(location).createSync();
       } catch (e) {
-        debugPrint("$e");
+        debugPrint('$e');
         return;
       }
     }
@@ -80,35 +85,42 @@ class DownloadingStatusNotifier extends ChangeNotifier {
       ),
     );
     refresh();
-    await Dio().download(url, location + name,
-        onReceiveProgress: (recieved, total) {
-      var item = downloadList[downloadList.indexWhere(
-        (element) =>
-            (element.name == name) && (element.downloadLocation == location),
-      )];
-      item.actualBytes = recieved;
-      item.totalBytes = total;
-      refresh();
-    }, cancelToken: cancelToken).whenComplete(() async {
-      decrement();
-      if (!cancelToken.isCancelled) {
-        if (Platform.isLinux) {
-          var client = NotificationsClient();
-          await client.notify(
-            AppLocalizations.of(context)!.downloadCompleted,
-            body:
-                "$name ${AppLocalizations.of(context)!.hasBeenDownloadedSuccessfully}",
-            appName: "AppImage Pool",
-            appIcon: "success",
-          );
-          await client.close();
-        }
+    await Dio()
+        .download(
+          url,
+          location + name,
+          onReceiveProgress: (recieved, total) {
+            final item =
+                downloadList[downloadList.indexWhere(
+                  (element) =>
+                      (element.name == name) &&
+                      (element.downloadLocation == location),
+                )];
+            item.actualBytes = recieved;
+            item.totalBytes = total;
+            refresh();
+          },
+          cancelToken: cancelToken,
+        )
+        .whenComplete(() async {
+          decrement();
+          if (!cancelToken.isCancelled) {
+            if (Platform.isLinux) {
+              final client = NotificationsClient();
+              await client.notify(
+                l10n.downloadCompleted,
+                body: '$name ${l10n.hasBeenDownloadedSuccessfully}',
+                appName: 'AppImage Pool',
+                appIcon: 'success',
+              );
+              await client.close();
+            }
 
-        ProgramUtils.makeProgramExecutable(
-          location: location,
-          program: name,
-        );
-      }
-    });
+            ProgramUtils.makeProgramExecutable(
+              location: location,
+              program: name,
+            );
+          }
+        });
   }
 }

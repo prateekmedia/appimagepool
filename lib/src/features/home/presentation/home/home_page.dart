@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'package:appimagepool/src/features/download/data/download_provider.dart';
 import 'package:appimagepool/src/utils/category_utils.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:libadwaita/libadwaita.dart';
 import 'package:libadwaita_window_manager/libadwaita_window_manager.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -23,10 +23,10 @@ import '../installed/installed_view_screen.dart';
 import 'prefs_dialog.dart';
 
 class HomePage extends StatefulHookConsumerWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
-  _HomePageState createState() => _HomePageState();
+  ConsumerState<HomePage> createState() => _HomePageState();
 }
 
 Map getSimplifiedCategories(List value) {
@@ -88,9 +88,11 @@ class _HomePageState extends ConsumerState<HomePage> {
     try {
       allItems = (await Dio().get("https://appimage.github.io/feed.json"))
           .data['items'];
-      featured = json.decode((await Dio().get(
-              "https://gist.githubusercontent.com/prateekmedia/44c1ea7f7a627d284b9e50d47aa7200f/raw/gistfile1.txt"))
-          .data);
+      featured = json.decode(
+        (await Dio().get(
+          "https://gist.githubusercontent.com/prateekmedia/44c1ea7f7a627d284b9e50d47aa7200f/raw/gistfile1.txt",
+        )).data,
+      );
     } catch (e) {
       debugPrint("$e");
       setState(() => _isConnected = false);
@@ -118,21 +120,19 @@ class _HomePageState extends ConsumerState<HomePage> {
   Widget build(BuildContext context) {
     final navrailIndex = useState<int>(0);
     final searchedTerm = useState<String>("");
-    final _currentViewIndex = useState<int>(0);
+    final currentViewIndex = useState<int>(0);
     final toggleSearch = useState<bool>(false);
-    final _controller = PageController();
+    final controller = PageController();
 
     List<DropdownMenuItem> items = [
       DropdownMenuItem(
-          value: 0,
-          child: Text(
-            AppLocalizations.of(context)!.grid,
-          )),
+        value: 0,
+        child: Text(AppLocalizations.of(context)!.grid),
+      ),
       DropdownMenuItem(
-          value: 1,
-          child: Text(
-            AppLocalizations.of(context)!.list,
-          )),
+        value: 1,
+        child: Text(AppLocalizations.of(context)!.list),
+      ),
     ];
 
     var currentlyDownloading = ref
@@ -142,16 +142,14 @@ class _HomePageState extends ConsumerState<HomePage> {
         .length;
 
     void switchSearchBar([bool? value]) {
-      if (categories == null && _currentViewIndex.value == 0) return;
+      if (categories == null && currentViewIndex.value == 0) return;
       searchedTerm.value = '';
       toggleSearch.value = value ?? !toggleSearch.value;
     }
 
     return AdwScaffold(
       actions: AdwActions().windowManager,
-      headerBarStyle: const HeaderBarStyle(
-        titlebarSpace: 0,
-      ),
+      headerBarStyle: const HeaderBarStyle(titlebarSpace: 0),
       start: [
         AdwHeaderButton(
           icon: Icon(
@@ -165,12 +163,19 @@ class _HomePageState extends ConsumerState<HomePage> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
               color: Theme.of(context).appBarTheme.backgroundColor,
               constraints: BoxConstraints.loose(const Size(500, 50)),
-              child: RawKeyboardListener(
+              child: KeyboardListener(
+                focusNode: FocusNode(),
+                onKeyEvent: (event) {
+                  if (event is KeyDownEvent &&
+                      event.logicalKey == LogicalKeyboardKey.escape) {
+                    switchSearchBar(false);
+                  }
+                },
                 child: TextField(
                   textAlignVertical: TextAlignVertical.center,
                   autofocus: true,
                   onChanged: (query) => searchedTerm.value = query,
-                  style: context.textTheme.bodyText1!.copyWith(fontSize: 14),
+                  style: context.textTheme.bodyLarge!.copyWith(fontSize: 14),
                   decoration: InputDecoration(
                     fillColor: context.theme.canvasColor,
                     contentPadding: const EdgeInsets.only(top: 8),
@@ -178,16 +183,10 @@ class _HomePageState extends ConsumerState<HomePage> {
                     filled: true,
                     prefixIcon: const Icon(Icons.search, size: 18),
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(6)),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
                   ),
                 ),
-                focusNode: FocusNode(),
-                onKey: (event) {
-                  if (event.runtimeType == RawKeyDownEvent &&
-                      event.logicalKey.keyId == 4294967323) {
-                    switchSearchBar(false);
-                  }
-                },
               ),
             )
           : null,
@@ -205,7 +204,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                       ),
                       child: Text(
                         AppLocalizations.of(context)!.preferences,
-                        style: context.textTheme.bodyText1,
+                        style: context.textTheme.bodyLarge,
                       ),
                       onPressed: () {
                         context.back();
@@ -223,7 +222,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                       ),
                       child: Text(
                         AppLocalizations.of(context)!.aboutApp,
-                        style: context.textTheme.bodyText1,
+                        style: context.textTheme.bodyLarge,
                       ),
                       onPressed: () {
                         context.back();
@@ -282,23 +281,21 @@ class _HomePageState extends ConsumerState<HomePage> {
           : [],
       flapController: _flapController,
       flap: (drawer) => buildSidebar(context, ref, navrailIndex, drawer),
-      flapOptions: FlapOptions(
-        visible: _currentViewIndex.value == 0,
-      ),
-      body: RawKeyboardListener(
+      flapOptions: FlapOptions(visible: currentViewIndex.value == 0),
+      body: KeyboardListener(
         focusNode: FocusNode(),
-        onKey: (event) {
-          if (event.runtimeType == RawKeyDownEvent &&
-              event.isControlPressed &&
-              event.logicalKey.keyId == 102) {
+        onKeyEvent: (event) {
+          if (event is KeyDownEvent &&
+              HardwareKeyboard.instance.isControlPressed &&
+              event.logicalKey == LogicalKeyboardKey.keyF) {
             switchSearchBar();
           }
         },
         child: PageView(
-          controller: _controller,
+          controller: controller,
           onPageChanged: (index) {
-            _currentViewIndex.value = index;
-            if (_currentViewIndex.value != 0) {
+            currentViewIndex.value = index;
+            if (currentViewIndex.value != 0) {
               _flapController.close();
             } else {
               _flapController.isOpen = true;
@@ -312,22 +309,26 @@ class _HomePageState extends ConsumerState<HomePage> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Builder(builder: (context) {
-                        return AdwHeaderButton(
-                          isActive: _flapController.isOpen,
-                          icon: const Icon(LucideIcons.sidebar, size: 17),
-                          onPressed: _flapController.toggle,
-                        );
-                      }),
+                      Builder(
+                        builder: (context) {
+                          return AdwHeaderButton(
+                            isActive: _flapController.isOpen,
+                            icon: const Icon(LucideIcons.panelLeft, size: 17),
+                            onPressed: _flapController.toggle,
+                          );
+                        },
+                      ),
                       Container(
                         height: 39,
                         padding: const EdgeInsets.symmetric(vertical: 2),
                         child: GtkToggleButton(
-                          children: items,
                           onPressed: (value) =>
                               ref.read(viewTypeProvider.notifier).update(),
-                          isSelected: List.generate(items.length,
-                              (idx) => idx == ref.watch(viewTypeProvider)),
+                          isSelected: List.generate(
+                            items.length,
+                            (idx) => idx == ref.watch(viewTypeProvider),
+                          ),
+                          children: items,
                         ),
                       ),
                     ],
@@ -356,8 +357,8 @@ class _HomePageState extends ConsumerState<HomePage> {
       ),
       viewSwitcher: !toggleSearch.value
           ? AdwViewSwitcher(
-              currentIndex: _currentViewIndex.value,
-              onViewChanged: _controller.jumpToPage,
+              currentIndex: currentViewIndex.value,
+              onViewChanged: controller.jumpToPage,
               tabs: [
                 ViewSwitcherData(
                   title: AppLocalizations.of(context)!.browse,
@@ -369,8 +370,9 @@ class _HomePageState extends ConsumerState<HomePage> {
                 ),
                 ViewSwitcherData(
                   title: AppLocalizations.of(context)!.downloads,
-                  badge:
-                      currentlyDownloading > 0 ? '$currentlyDownloading' : null,
+                  badge: currentlyDownloading > 0
+                      ? '$currentlyDownloading'
+                      : null,
                   icon: Icons.download,
                 ),
               ],
@@ -380,8 +382,11 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   AdwSidebar buildSidebar(
-      BuildContext context, WidgetRef ref, ValueNotifier<int> navrailIndex,
-      [bool isSidebar = false]) {
+    BuildContext context,
+    WidgetRef ref,
+    ValueNotifier<int> navrailIndex, [
+    bool isSidebar = false,
+  ]) {
     return AdwSidebar(
       currentIndex: navrailIndex.value,
       onSelected: (index) {

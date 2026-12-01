@@ -23,7 +23,7 @@ class ResetSettings {
   final ThemeModeNotifier _themeModeNotifier;
   final ViewTypeNotifier _viewTypeNotifier;
 
-  reset() {
+  void reset() {
     _themeModeNotifier.reset();
     _portableAppImageNotifier.reset();
     _viewTypeNotifier.reset();

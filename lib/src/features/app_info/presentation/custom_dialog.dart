@@ -1,8 +1,7 @@
-import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -19,13 +18,13 @@ class CustomDialogBox extends HookConsumerWidget {
   final void Function(int version)? onVersionChange;
 
   const CustomDialogBox({
-    Key? key,
+    super.key,
     required this.items,
     required this.endItem,
     required this.img,
     required this.downloadItems,
     this.onVersionChange,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context, ref) {
@@ -41,9 +40,7 @@ class CustomDialogBox extends HookConsumerWidget {
           child: ClipOval(child: img),
         ),
       ],
-      end: [
-        if (endItem != null) endItem!,
-      ],
+      end: [?endItem],
       children: [
         Column(
           mainAxisSize: MainAxisSize.min,
@@ -52,10 +49,7 @@ class CustomDialogBox extends HookConsumerWidget {
               isExpanded: true,
               value: selectedIndex.value,
               underline: Container(),
-              icon: const Icon(
-                LucideIcons.chevronsUpDown,
-                size: 16,
-              ),
+              icon: const Icon(LucideIcons.chevronsUpDown, size: 16),
               onChanged: (val) {
                 selectedIndex.value = val!;
                 if (onVersionChange != null) onVersionChange!(val);
@@ -75,6 +69,7 @@ class CustomDialogBox extends HookConsumerWidget {
               },
               items: downloadItems.asMap().entries.map((entry) {
                 return DropdownMenuItem<int>(
+                  value: entry.key,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -82,7 +77,6 @@ class CustomDialogBox extends HookConsumerWidget {
                       Text(DateFormat('MMM dd yyyy').format(entry.value.date)),
                     ],
                   ),
-                  value: entry.key,
                 );
               }).toList(),
             ),
@@ -90,18 +84,11 @@ class CustomDialogBox extends HookConsumerWidget {
               DateFormat('MMMM dd yyyy H:mm')
                   .format(downloadItems[selectedIndex.value].date),
             ),
-            const Gap(15),
+            const SizedBox(height: 15),
             if (currentItem.isNotEmpty)
-              Flexible(
-                child: ListView(
-                  shrinkWrap: true,
-                  children: currentItem,
-                ),
-              )
+              Flexible(child: ListView(shrinkWrap: true, children: currentItem))
             else
-              Text(
-                AppLocalizations.of(context)!.noAppImageInThisRelease,
-              ),
+              Text(AppLocalizations.of(context)!.noAppImageInThisRelease),
           ],
         ),
       ],
