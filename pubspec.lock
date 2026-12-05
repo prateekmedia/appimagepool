@@ -457,10 +457,10 @@ packages:
     dependency: "direct main"
     description:
       name: libadwaita
-      sha256: "6747193420b2b8a6382dc9ca83d9a4fb5f9c7f0418f4460829198cf6a4aba908"
+      sha256: d36b1925985394b80711d6b119b12dd893303d420c100f57d6e71188776561fd
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0"
+    version: "3.1.0"
   libadwaita_core:
     dependency: transitive
     description:
@@ -717,14 +717,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.8"
-  popover_gtk:
+  popover:
     dependency: transitive
     description:
-      name: popover_gtk
-      sha256: c293bfa3bcb9436fe189f20f6397199ce996ba40d4b081e26793adcf3ceac45b
+      name: popover
+      sha256: "0bad70fe7dd7b182b8358719c1d50092a54f010e612fee1380c7f2302c6d3d3b"
       url: "https://pub.dev"
     source: hosted
-    version: "0.2.6+3"
+    version: "0.5.1"
   process:
     dependency: transitive
     description:
