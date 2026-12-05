@@ -153,7 +153,8 @@ class _BrowseViewState extends State<BrowseView>
                               ),
                               child: Stack(
                                 children: [
-                                  if (featuredApp.screenshotsUrl != null)
+                                  if (featuredApp.screenshotsUrl != null &&
+                                      featuredApp.screenshotsUrl!.isNotEmpty)
                                     Container(
                                       constraints:
                                           const BoxConstraints.expand(),
@@ -166,6 +167,8 @@ class _BrowseViewState extends State<BrowseView>
                                                   featuredApp
                                                       .screenshotsUrl![0],
                                         fit: BoxFit.cover,
+                                        errorWidget: (c, w, i) =>
+                                            const SizedBox(),
                                       ),
                                     ),
                                   Center(

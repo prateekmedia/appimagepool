@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:libadwaita/libadwaita.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -138,7 +137,9 @@ class AppInfo extends HookConsumerWidget {
                                         'https://api.github.com/repos${v[1]}';
                                     List response;
                                     try {
-                                      response = (await Dio().get(u)).data;
+                                      response =
+                                          (await ref.read(dioProvider).get(u))
+                                              .data;
                                     } catch (e) {
                                       isLoadingDL.value = false;
                                       return;

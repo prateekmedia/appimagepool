@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:appimagepool/src/features/download/data/download_provider.dart';
 import 'package:appimagepool/src/utils/category_utils.dart';
-import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
@@ -31,7 +30,10 @@ class HomePage extends StatefulHookConsumerWidget {
 
 Map getSimplifiedCategories(List value) {
   return value.groupBy((m) {
-    List categori = m['categories'];
+    List categori = m['categories'] as List? ?? [];
+    if (categori.isEmpty) {
+      return ['Others'];
+    }
     List newList = [];
     for (var category in categori) {
       if (category != null && category.length > 0) {
@@ -85,20 +87,23 @@ class _HomePageState extends ConsumerState<HomePage> {
   bool _isConnected = true;
   void getData() async {
     setState(() => _isConnected = true);
+    final dio = ref.read(dioProvider);
     try {
-      allItems = (await Dio().get("https://appimage.github.io/feed.json"))
+      allItems = (await dio.get("https://appimage.github.io/feed.json"))
           .data['items'];
       featured = json.decode(
-        (await Dio().get(
+        (await dio.get(
           "https://gist.githubusercontent.com/prateekmedia/44c1ea7f7a627d284b9e50d47aa7200f/raw/gistfile1.txt",
         )).data,
       );
     } catch (e) {
       debugPrint("$e");
+      if (!mounted) return;
       setState(() => _isConnected = false);
       return;
     }
     categories = (await compute<List, Map>(getSimplifiedCategories, allItems!));
+    if (!mounted) return;
     setState(() {});
   }
 
@@ -122,7 +127,7 @@ class _HomePageState extends ConsumerState<HomePage> {
     final searchedTerm = useState<String>("");
     final currentViewIndex = useState<int>(0);
     final toggleSearch = useState<bool>(false);
-    final controller = PageController();
+    final controller = usePageController();
 
     List<DropdownMenuItem> items = [
       DropdownMenuItem(
