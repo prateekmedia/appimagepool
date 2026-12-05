@@ -17,7 +17,7 @@ on:
 
 jobs:
   analyze:
-    name: Format & Analyze
+    name: Format, Analyze & Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,5 +27,6 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter gen-l10n
-      - run: dart format --output=none --set-exit-if-changed lib/src lib/main.dart lib/translations/translations.dart
+      - run: dart format --output=none --set-exit-if-changed lib test
       - run: flutter analyze --no-fatal-infos
+      - run: flutter test

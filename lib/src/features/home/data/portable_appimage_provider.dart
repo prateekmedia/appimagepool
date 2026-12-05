@@ -38,5 +38,6 @@ class PortableAppImageNotifier extends ChangeNotifier {
     _isPortableConfig = false;
     MyPrefs().prefs.remove('is_portable_home');
     MyPrefs().prefs.remove('is_portablec_onfig');
+    refresh();
   }
 }

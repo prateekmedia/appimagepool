@@ -20,7 +20,9 @@ class DownloadsView extends HookConsumerWidget {
         .watch(downloadProvider)
         .downloadList
         .where(
-          (element) => element.name.toLowerCase().contains(searchedTerm.value),
+          (element) => element.name.toLowerCase().contains(
+            searchedTerm.value.toLowerCase(),
+          ),
         )
         .toList();
     return listDownloads.isNotEmpty
@@ -36,10 +38,13 @@ class DownloadsView extends HookConsumerWidget {
 
                     void removeItem() async {
                       if (!i.cancelToken.isCancelled) {
-                        File(i.downloadLocation + i.name).deleteSync();
+                        final file = File(i.downloadLocation + i.name);
+                        if (file.existsSync()) {
+                          file.deleteSync();
+                        }
                       }
-                      listDownloads.removeAt(index);
-                      ref.watch(downloadProvider).refresh();
+                      ref.read(downloadProvider).downloadList.remove(i);
+                      ref.read(downloadProvider).refresh();
                     }
 
                     return ListTile(
