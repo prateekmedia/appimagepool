@@ -49,7 +49,7 @@ jobs:
           exec ./appimagepool' > AppDir/AppRun
           chmod +x AppDir/AppRun
           ln -sr AppDir/usr/share/icons/hicolor/128x128/apps/appimagepool.svg AppDir/appimagepool.svg
-          cp AppDir/usr/share/applications/appimagepool.desktop AppDir/appimagepool.desktop
+          cp AppDir/usr/share/applications/io.github.prateekmedia.appimagepool.desktop AppDir/io.github.prateekmedia.appimagepool.desktop
           curl -L https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage -o appimagetool-x86_64.AppImage
           chmod +x appimagetool-x86_64.AppImage
           ARCH=x86_64 ./appimagetool-x86_64.AppImage AppDir/ appimagepool-${{ github.event_name == 'release' && github.event.release.tag_name || 'continuous' }}-x86_64.AppImage
